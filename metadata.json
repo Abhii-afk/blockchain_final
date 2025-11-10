@@ -1,0 +1,5 @@
+{
+  "name": "Parametric Insurance dApp",
+  "description": "A simplified, evaluator-friendly parametric insurance prototype demonstrating the full flow from policy purchase to automated payout on the Sepolia testnet. Features include a policy marketplace, an admin-controlled mock oracle for triggering events, and on-chain settlement.",
+  "requestFramePermissions": []
+}
