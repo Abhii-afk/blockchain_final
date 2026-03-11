@@ -100,7 +100,7 @@ export const useToast = () => {
   const [toasts, setToasts] = React.useState<Array<{ id: number; message: string; type: ToastType }>>([]);
 
   const addToast = (message: string, type: ToastType) => {
-    const id = Date.now();
+    const id = Date.now() + Math.floor(Math.random() * 1000);
     setToasts((prev) => [...prev, { id, message, type }]);
   };
 

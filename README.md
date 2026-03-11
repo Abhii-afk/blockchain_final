@@ -101,6 +101,40 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+## Run locally (development)
+
+For local development (recommended): start a Hardhat node, deploy contracts to it, then run the frontend.
+
+1. Start a local Hardhat node (keep this terminal open):
+
+```bash
+npx hardhat node
+```
+
+2. Deploy contracts to the running local node (saves addresses and ABIs to `frontend/src`):
+
+```bash
+npx hardhat run --network localhost scripts/deploy.ts
+```
+
+3. Start the frontend in another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+4. Connect MetaMask to Localhost 8545 (`http://127.0.0.1:8545`) and use one of the Hardhat accounts shown in the node output.
+
+Notes:
+- If you restart the Hardhat node, re-run the deploy step so `frontend/src/contracts/contract-addresses.json` matches the running chain.
+- If you see RPC errors in the browser (rate limits or missing revert data), ensure MetaMask is pointed to the local node and refresh the app.
+
+Recent changes in this repo:
+- Fixed a duplicate-toast id generation collision in `frontend/src/components/Toast.tsx`.
+- Deployed contracts to local Hardhat node and saved ABIs/addresses under `frontend/src`.
+
+
 ---
 
 ## Demo Instructions
